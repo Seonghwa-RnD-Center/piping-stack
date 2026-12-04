@@ -38,7 +38,7 @@ curl -sS -G "${WELD_PNO_API_URL:-http://localhost:8010}/pno" \
 
 ## 답변 형식
 
-응답의 `edition`을 먼저 적고, 자재마다 한 줄씩 표로 보여 준다.
+응답의 `edition`과 데이터 출처(`source.tag`, `source.commit_sha` 앞 7자리)를 먼저 적고, 자재마다 한 줄씩 표로 보여 준다.
 
 | MATERIAL | 상태 | P-No. | Group No. | 근거 |
 |---|---|---|---|---|
