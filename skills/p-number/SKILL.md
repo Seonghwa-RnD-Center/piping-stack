@@ -51,6 +51,10 @@ First state the response's `edition` and the data source: `source.tag` and the f
 - For a material with status `AMBIGUOUS`, `NOT_FOUND`, or `UNPARSED`, write "needs human review". If it has candidate rows, also show their spec, grade, UNS, P-No., Group No., product form, and thickness range.
 - `DIRECT` means the BOM states the P-No. itself. Say that no table row supports it.
 
+## Client code
+
+If the user wants to call the API from their own code, start from the examples in `examples/`. That folder has Python, C#, Excel VBA, TypeScript, JavaScript, and PowerShell clients, and `examples/README.md` describes the response fields.
+
 ## Raw BOM text
 
 The company BOM conversion API (`/convert`) turns a raw BOM string into its MATERIAL field. This skill does not call the BOM conversion API. When the user gives converted MATERIAL values, look them up in the P-No API only.

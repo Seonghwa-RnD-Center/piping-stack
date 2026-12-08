@@ -8,6 +8,8 @@ weld-stack is a Claude Code plugin with skills for ASME welding work. Each skill
 |---|---|---|
 | `p-number` | Looks up the P-No. and Group No. of base metals in ASME BPVC Section IX Table QW/QB-422, for editions 2010 to 2025. Takes BOM MATERIAL strings such as `A234-WPB` or `SA182-F11 CL.2`. | The company P-No API |
 
+To call the P-No API from your own code, see the client examples in Python, C#, Excel VBA, TypeScript, JavaScript, and PowerShell in [`skills/p-number/examples/`](skills/p-number/examples/README.md).
+
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
