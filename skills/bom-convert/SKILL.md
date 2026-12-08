@@ -14,23 +14,16 @@ Take every field value from the BOM conversion API response. Never read a descri
 - To use a server you run yourself, set `WELD_BOM_API_URL=http://localhost:8000`.
 - The server handles one request at a time. A large job can take minutes, so give curl `-m 3600`.
 
-For a file, send it as the form field `file`. Add `sheet` or `column` only when the user names them.
+Send every input as a file in the form field `file`. Add `sheet` or `column` only when the user names them.
 
 ```bash
 curl -sS -m 3600 "${WELD_BOM_API_URL:-http://2PMAI.seonghwa.co.kr:8000}/convert/file" \
   -F "file=@BOM.xlsx" -F "dry_run=true" -o result.json
 ```
 
-For descriptions in the conversation, send a JSON list.
+For descriptions pasted in the conversation, write them to a UTF-8 text file, one description per line, and send that file as `rows.txt`. Do not put descriptions on the command line. They contain `"`, `°`, and Korean text, which shells on Windows can change.
 
-```bash
-curl -sS -m 3600 -X POST "${WELD_BOM_API_URL:-http://2PMAI.seonghwa.co.kr:8000}/convert" \
-  -H 'Content-Type: application/json' \
-  -d '{"rows": ["ELBOW 90 LR 3\" SCH80 BW A234-WPB SMLS", "TEE EQUAL 2\" SCH40 BW A234-WPB"], "dry_run": true}' \
-  -o result.json
-```
-
-Optional fields, in the JSON body or as form fields: `dry_run`, `no_infer`, `model`, `effort`, `batch_size` (1 to 200), and `workers` (1 to 8). Leave them out unless the user asks.
+Optional form fields: `dry_run`, `no_infer`, `model`, `effort`, `batch_size` (1 to 200), and `workers` (1 to 8). Leave them out unless the user asks.
 
 ## Procedure
 
@@ -66,7 +59,7 @@ Optional fields, in the JSON body or as form fields: `dry_run`, `no_infer`, `mod
 | `HIT_ANGLE` | A DB description differs only by a separate angle part such as `, 90.0°`. Its values are used. | `true` |
 | `AMBIGUOUS` | Several DB descriptions match with different values. The first one's values are used. | `true` |
 | `LLM` | Claude inferred the values. `note` names the most similar DB description. | `true` |
-| `CODE_ONLY` | The description is only a part code, such as `PR000646`. Not inferred. | `true` |
+| `CODE_ONLY` | The description is only a part code, such as `PR000123`. Not inferred. | `true` |
 | `FAIL` | Inference failed. `note` gives the reason. | `true` |
 | `SKIPPED` | Not inferred because of `dry_run` or `no_infer`. | `true` |
 
