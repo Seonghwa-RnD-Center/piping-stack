@@ -8,6 +8,7 @@ piping-stack is a Claude Code plugin with skills for ASME welding and piping BOM
 |---|---|---|
 | `p-number` | Looks up the P-No. and Group No. of base metals in ASME BPVC Section IX Table QW/QB-422, for editions 2010 to 2025. Takes BOM MATERIAL strings such as `A234-WPB` or `SA182-F11 CL.2`. | The company P-No API |
 | `bom-convert` | Converts customer BOM descriptions into the 9 fields ITEM, MATERIAL, SIZE1, SIZE2, THK1, THK2, CLASS, TYPE, and REMARK. Takes a BOM file or a list of descriptions. | The company BOM conversion API |
+| `wps-select` | Picks the WPS No. for each weld joint from a project's WPS list (xlsx). Takes the two base metals of each joint with P-No., thickness, and material, and returns every WPS whose P-No. pair and thickness range fit. | The company WPS API |
 
 To call the P-No API from your own code, see the client examples in Python, C#, Excel VBA, TypeScript, JavaScript, and PowerShell in [`skills/p-number/examples/`](skills/p-number/examples/README.md).
 
@@ -16,7 +17,7 @@ To call the P-No API from your own code, see the client examples in Python, C#, 
 - [Claude Code](https://code.claude.com/docs).
 - Access to GitHub. Claude Code clones the public repository `Seonghwa-RnD-Center/piping-stack`.
 - `curl` on your `PATH`.
-- A connection to the company network. The `p-number` skill calls the P-No API at `http://2PMAI.seonghwa.co.kr:8010`. The `bom-convert` skill calls the BOM conversion API at `http://2PMAI.seonghwa.co.kr:8000`.
+- A connection to the company network. The `p-number` skill calls the P-No API at `http://2PMAI.seonghwa.co.kr:8010`. The `bom-convert` skill calls the BOM conversion API at `http://2PMAI.seonghwa.co.kr:8000`. The `wps-select` skill calls the WPS API at `http://2PMAI.seonghwa.co.kr:8020`.
 
 ## Install
 
@@ -44,7 +45,7 @@ To install for one project only, add `--scope project` to the install command. C
 
 ## Check the install
 
-Run this command. It lists the plugin's skills, `bom-convert` and `p-number`:
+Run this command. It lists the plugin's skills, `bom-convert`, `p-number`, and `wps-select`:
 
 ```bash
 claude plugin details piping-stack@piping-stack
@@ -69,6 +70,7 @@ To check that the APIs are reachable from your PC, run these commands:
 ```bash
 curl -sS http://2PMAI.seonghwa.co.kr:8010/editions
 curl -sS http://2PMAI.seonghwa.co.kr:8000/health
+curl -sS http://2PMAI.seonghwa.co.kr:8020/health
 ```
 
 ## Update
@@ -95,6 +97,7 @@ claude plugin marketplace remove piping-stack
 |---|---|---|
 | `WELD_PNO_API_URL` | `http://2PMAI.seonghwa.co.kr:8010` | `p-number` |
 | `WELD_BOM_API_URL` | `http://2PMAI.seonghwa.co.kr:8000` | `bom-convert` |
+| `WELD_WPS_API_URL` | `http://2PMAI.seonghwa.co.kr:8020` | `wps-select` |
 
 Set a variable to use another API server, such as one on your own PC. Put it in the `env` block of `~/.claude/settings.json`, so the commands that Claude runs can see it:
 
@@ -117,9 +120,12 @@ Set a variable to use another API server, such as one on your own PC. Put it in 
 | Many BOM rows show `FAIL` | The BOM conversion server reached its Claude usage limit | Read the row's `note` and try again later |
 | The answer says an edition is not held | The API holds only the editions that `/editions` lists | Ask again with a listed edition |
 | A material shows `AMBIGUOUS`, `NOT_FOUND`, or `UNPARSED` | The string matches several table rows, no row, or no known pattern | Check the material by hand against the table. Claude shows the candidate rows when there are any |
+| A joint shows `NO_PNO_PAIR` or `THICKNESS_OUT_OF_RANGE` | No WPS in the list has that P-No. pair, or no WPS thickness range holds both base metals | Check the P-No. and thickness inputs. If they are right, the project needs another WPS. For a thick member, a person can check the PQR coupon thickness against QW-202.4(b) |
 
 ## Data and copyright
 
 The P-No. data comes from ASME BPVC Section IX Table QW/QB-422. The ASME text is copyrighted. This plugin holds no table data. The company P-No API builds its data from the company's internal code repository, and each answer cites the edition, the source tag, and the table line.
 
 The BOM conversion API reads the company mapping DB and never writes to it. This plugin holds no mapping data.
+
+The WPS API reads the WPS list file that you send with each request and does not keep it. This plugin holds no WPS data.

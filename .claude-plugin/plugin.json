@@ -1,7 +1,7 @@
 {
   "name": "piping-stack",
-  "version": "0.2.0",
-  "description": "ASME welding and piping BOM skills for Claude: P-Number lookup from Section IX Table QW/QB-422 and BOM description conversion.",
+  "version": "0.3.0",
+  "description": "ASME welding and piping BOM skills for Claude: P-Number lookup from Section IX Table QW/QB-422, BOM description conversion, and WPS selection from a project WPS list.",
   "author": {
     "name": "Seonghwa-RnD-Center"
   },
@@ -13,6 +13,7 @@
     "bpvc-ix",
     "p-number",
     "qw-422",
-    "bom"
+    "bom",
+    "wps"
   ]
 }
