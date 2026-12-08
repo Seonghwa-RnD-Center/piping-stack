@@ -20,27 +20,35 @@ To call the P-No API from your own code, see the client examples in Python, C#, 
 
 ## Install
 
-The repository is its own marketplace. Add it, then install the plugin from it.
+The repository is its own marketplace.
 
-In a Claude Code session, run these commands:
+From a terminal, run this command. It adds the marketplace and installs the plugin in one step:
+
+```bash
+claude plugin install piping-stack --marketplace Seonghwa-RnD-Center/piping-stack
+```
+
+If Claude Code reports that `--marketplace` is an unknown option, run `claude update` and try again.
+
+In a Claude Code session, run these commands instead:
 
 ```text
 /plugin marketplace add Seonghwa-RnD-Center/piping-stack
 /plugin install piping-stack@piping-stack
+/reload-plugins
 ```
 
-From a terminal, run these commands instead:
-
-```bash
-claude plugin marketplace add Seonghwa-RnD-Center/piping-stack
-claude plugin install piping-stack@piping-stack
-```
-
-Restart Claude Code after the install. Run `/plugin` and check that `piping-stack` is listed as enabled.
+`/reload-plugins` loads the plugin into the running session. After a terminal install, start a new session or run `/reload-plugins` in an open one.
 
 To install for one project only, add `--scope project` to the install command. Claude Code then records the plugin in that project's `.claude/settings.json`, so everyone who opens the project gets it.
 
 ## Check the install
+
+Run this command. It lists the plugin's skills, `bom-convert` and `p-number`:
+
+```bash
+claude plugin details piping-stack@piping-stack
+```
 
 Ask Claude for a P-No.:
 
@@ -72,7 +80,7 @@ claude plugin marketplace update piping-stack
 claude plugin update piping-stack@piping-stack
 ```
 
-Restart Claude Code to load the new version.
+Then run `/reload-plugins` in an open session, or start a new session.
 
 ## Uninstall
 
