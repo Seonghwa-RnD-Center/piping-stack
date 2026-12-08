@@ -10,11 +10,12 @@ P-No.와 Group No.는 P-No API의 응답에서만 가져온다. 기억이나 추
 
 ## API
 
-- 기본 주소: `${WELD_PNO_API_URL:-http://localhost:8010}`
+- 기본 주소: `${WELD_PNO_API_URL:-http://2PMAI.seonghwa.co.kr:8010}` (사내 서버, IP `10.10.21.61`). 사내망에서만 열린다.
+- 로컬에서 띄운 서버를 쓰려면 `WELD_PNO_API_URL=http://localhost:8010`으로 바꾼다.
 - 자재가 여러 개면 POST 한 번으로 조회한다.
 
 ```bash
-curl -sS -X POST "${WELD_PNO_API_URL:-http://localhost:8010}/pno" \
+curl -sS -X POST "${WELD_PNO_API_URL:-http://2PMAI.seonghwa.co.kr:8010}/pno" \
   -H 'Content-Type: application/json' \
   -d '{"materials": ["A106-B", "A234-WPB"], "edition": "2021"}'
 ```
@@ -22,7 +23,7 @@ curl -sS -X POST "${WELD_PNO_API_URL:-http://localhost:8010}/pno" \
 - 자재가 하나면 GET도 된다.
 
 ```bash
-curl -sS -G "${WELD_PNO_API_URL:-http://localhost:8010}/pno" \
+curl -sS -G "${WELD_PNO_API_URL:-http://2PMAI.seonghwa.co.kr:8010}/pno" \
   --data-urlencode "material=SA182-F11 CL.2" \
   --data-urlencode "edition=2021"
 ```
@@ -34,7 +35,7 @@ curl -sS -G "${WELD_PNO_API_URL:-http://localhost:8010}/pno" \
 1. 사용자 요청에서 MATERIAL 문자열과 에디션을 뽑는다. 에디션을 말하지 않았으면 `edition`을 빼고 보낸다. 그러면 API가 최신 에디션을 쓰고 응답에 그 에디션을 적어 준다.
 2. 위 curl로 조회한다.
 3. 422 응답은 보유하지 않은 에디션이라는 뜻이다. `detail`을 그대로 보여 주고, 다른 에디션으로 바꿔 조회하지 않는다.
-4. 연결이 안 되면 P-No API 서버가 꺼져 있다고 알린다. 서버는 개발 저장소의 `services/pno-api/README.md` 순서로 띄운다.
+4. 연결이 안 되면 사내망에 연결되어 있는지, 사내 P-No API 서버가 켜져 있는지 확인하라고 알린다. 서버 설치·재시작 방법은 백엔드 저장소의 `pno-api/README.md`에 있다.
 
 ## 답변 형식
 
