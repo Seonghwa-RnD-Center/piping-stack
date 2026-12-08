@@ -1,6 +1,6 @@
-# weld-stack
+# piping-stack
 
-weld-stack is a Claude Code plugin with skills for ASME welding work. Each skill gets its numbers from a company API or from the code text, never from the model's memory.
+piping-stack is a Claude Code plugin with skills for ASME welding work. Each skill gets its numbers from a company API or from the code text, never from the model's memory.
 
 ## Skills
 
@@ -13,7 +13,7 @@ To call the P-No API from your own code, see the client examples in Python, C#, 
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs).
-- Read access to the private repository `Seonghwa-RnD-Center/weld-stack`. Claude Code clones it with your git credentials. If `git clone https://github.com/Seonghwa-RnD-Center/weld-stack.git` works in your terminal, the install works too. If it fails, run `gh auth login` and `gh auth setup-git`, or ask the organization for access.
+- Access to GitHub. Claude Code clones the public repository `Seonghwa-RnD-Center/piping-stack`.
 - `curl` on your `PATH`.
 - A connection to the company network. The `p-number` skill calls the P-No API at `http://2PMAI.seonghwa.co.kr:8010`.
 
@@ -24,18 +24,18 @@ The repository is its own marketplace. Add it, then install the plugin from it.
 In a Claude Code session, run these commands:
 
 ```text
-/plugin marketplace add Seonghwa-RnD-Center/weld-stack
-/plugin install weld-stack@weld-stack
+/plugin marketplace add Seonghwa-RnD-Center/piping-stack
+/plugin install piping-stack@piping-stack
 ```
 
 From a terminal, run these commands instead:
 
 ```bash
-claude plugin marketplace add Seonghwa-RnD-Center/weld-stack
-claude plugin install weld-stack@weld-stack
+claude plugin marketplace add Seonghwa-RnD-Center/piping-stack
+claude plugin install piping-stack@piping-stack
 ```
 
-Restart Claude Code after the install. Run `/plugin` and check that `weld-stack` is listed as enabled.
+Restart Claude Code after the install. Run `/plugin` and check that `piping-stack` is listed as enabled.
 
 To install for one project only, add `--scope project` to the install command. Claude Code then records the plugin in that project's `.claude/settings.json`, so everyone who opens the project gets it.
 
@@ -66,8 +66,8 @@ curl -sS http://2PMAI.seonghwa.co.kr:8010/editions
 Pull the latest version of the marketplace, then update the plugin:
 
 ```bash
-claude plugin marketplace update weld-stack
-claude plugin update weld-stack@weld-stack
+claude plugin marketplace update piping-stack
+claude plugin update piping-stack@piping-stack
 ```
 
 Restart Claude Code to load the new version.
@@ -75,8 +75,8 @@ Restart Claude Code to load the new version.
 ## Uninstall
 
 ```bash
-claude plugin uninstall weld-stack@weld-stack
-claude plugin marketplace remove weld-stack
+claude plugin uninstall piping-stack@piping-stack
+claude plugin marketplace remove piping-stack
 ```
 
 ## Configuration
@@ -99,7 +99,7 @@ Set the variable to use another P-No API server, such as one on your own PC. Put
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `marketplace add` fails with an authentication or "not found" error | Git has no access to the private repository | Run `gh auth login` and `gh auth setup-git`, or ask for access to the organization |
+| `marketplace add` fails with a "not found" or network error | Git cannot reach GitHub, or the repository name is mistyped | Check that `git clone https://github.com/Seonghwa-RnD-Center/piping-stack.git` works in your terminal |
 | Claude says it cannot reach the P-No API | You are off the company network, or the server is down | Connect to the company network, then run the `curl` check above. If the check fails on the company network, tell the server owner |
 | Claude answers without calling the API, or says it has no permission | The `p-number` skill or its `curl` call was not allowed | Allow the skill and the `curl` command when Claude Code asks. Do not use a P-No. that Claude gives without the API |
 | The answer says an edition is not held | The API holds only the editions that `/editions` lists | Ask again with a listed edition |

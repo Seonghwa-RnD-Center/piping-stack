@@ -1,12 +1,12 @@
 {
-  "name": "weld-stack",
+  "name": "piping-stack",
   "description": "Seonghwa R&D Center welding plugins for Claude Code.",
   "owner": {
     "name": "Seonghwa-RnD-Center"
   },
   "plugins": [
     {
-      "name": "weld-stack",
+      "name": "piping-stack",
       "source": "./",
       "description": "ASME welding calculations as Claude skills: P-Number lookup from Section IX Table QW/QB-422 and more."
     }

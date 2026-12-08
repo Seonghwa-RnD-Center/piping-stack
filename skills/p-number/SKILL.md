@@ -10,7 +10,7 @@ Take every P-No. and Group No. from the P-No API response. Never fill one in fro
 
 ## API
 
-- Base URL: `${WELD_PNO_API_URL:-http://2PMAI.seonghwa.co.kr:8010}`. This is the company server (IP `10.10.21.61`), reachable only from the company network.
+- Base URL: `${WELD_PNO_API_URL:-http://2PMAI.seonghwa.co.kr:8010}`. This is the company server, reachable only from the company network.
 - To use a server you run yourself, set `WELD_PNO_API_URL=http://localhost:8010`.
 - For several materials, send one POST request.
 
