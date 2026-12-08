@@ -70,6 +70,7 @@ For `MATCH`, show one row per candidate.
 - Show every candidate. Candidates differ in process, PWHT, or thickness range. Do not pick one. If the user states the process or whether PWHT is done, point out the candidates that fit it, and still show them all.
 - For each candidate with `review: true`, quote `remark` exactly as the API returns it. Then judge it against this joint's two material names, under the label "Claude's reading (a person must confirm)". For example, the remark is "Not for TP347" and both members are A312-TP304, so the restriction does not seem to apply. Name the material and the words of the remark that your reading rests on. If the remark is unclear, say so.
 - Never drop a candidate because of your reading of a remark.
+- Each candidate and each `ranges` entry also has `sheet`. It holds the seven values of the WPS list's 변환 block (columns A to G): `wps_no`, `pwht`, `thickness_s`, `thickness_l`, `p_no_1`, `p_no_2`, and `code`. `p_no_1` and `p_no_2` are strings in the order the WPS No. code gives them, so they can differ from the sorted `p_nos`. Use `sheet` when the user wants the values as the list sheet shows them.
 
 | `status` | Meaning | What to show |
 |---|---|---|
