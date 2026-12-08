@@ -1,5 +1,6 @@
 {
   "name": "weld-stack",
+  "version": "0.1.0",
   "description": "ASME welding calculations as Claude skills: P-Number lookup from Section IX Table QW/QB-422 and more.",
   "author": {
     "name": "Seonghwa-RnD-Center"
