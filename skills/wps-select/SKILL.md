@@ -1,6 +1,6 @@
 ---
 name: wps-select
-description: Pick the WPS No. for weld joints from a project's WPS list through the company WPS API. Takes the project WPS list file (xlsx or xlsm) and, for each joint, the two base metals with thickness in mm, material name, and P-No. when known. The API looks up a missing P-No. from the material name. Returns every WPS in the list whose P-No. pair and thickness range fit the joint, or the reason that none fits. Use when the user asks which WPS to use for a weld joint, or wants WPS Nos. assigned to joints from a WPS list.
+description: Pick the WPS No. for weld joints from a project's WPS list through the company WPS API. Takes the project WPS list file (xlsx or xlsm) and, for each joint, the two base metals with thickness in mm, material name, and P-No. when known. The API looks up a missing P-No. from the material name. Returns every WPS in the list whose P-No. pair and thickness range fit the joint, or the reason that none fits, and flags each WPS whose stated base metal Group Numbers do not fit the joint. Use when the user asks which WPS to use for a weld joint, or wants WPS Nos. assigned to joints from a WPS list.
 allowed-tools: Bash(curl:*)
 ---
 
@@ -14,7 +14,7 @@ Take every WPS No. from the WPS API response. Never pick a WPS by reading the li
 - To use a server you run yourself, set `WELD_WPS_API_URL=http://localhost:8020`.
 - `POST /wps/match` takes a form with two fields and one optional field. `file` is the project WPS list. `joints` is a JSON array of joints, even for one joint. `edition` is the ASME Section IX edition of Table QW/QB-422 for P-No. lookup, such as `2021`. Leave it out for the latest edition the server holds.
 
-Each joint has two members. Each member has `thickness_mm` and `material`, and `p_no` when the user gives one. When `p_no` is left out, the WPS API gets the P-No. from the material name through the company P-No. API.
+Each joint has two members. Each member has `thickness_mm` and `material`, `p_no` when the user gives one, and `group_no` (the QW/QB-422 Group No., an integer) when the user gives one. When `p_no` is left out, the WPS API gets the P-No. from the material name through the company P-No. API.
 
 ```json
 [
@@ -42,6 +42,7 @@ Add `-F "edition=2021"` only when the user names an edition.
 
 1. Get the path of the project WPS list, an xlsx or xlsm file. If the user did not give one, ask for it.
 2. For each joint, collect the two base metals: thickness in mm, material name, and P-No. if the user gives one.
+   - Send `group_no` only when the user gives the Group No. If the user gives a P-No. but no Group No., the API does not look the group up, and every group check comes back `UNKNOWN`. Say so, and offer to send the member without `p_no` so that the API gets both from the material name.
    - If the user gives no P-No., leave `p_no` out. Do not run the `p-number` skill first. The API looks the P-No. up from the material name.
    - Always send the material name. A member with neither `p_no` nor `material` comes back `INVALID`. For P-No. 15E the API reads grade 91 or 92 from the material name, as in `A335-P91` or `SA182-F92`.
    - If the user gives a pipe schedule instead of a wall thickness, ask for the thickness in mm. Do not look it up from memory. You may convert inches at 25.4 mm per inch. Say that you converted.
@@ -51,25 +52,28 @@ Add `-F "edition=2021"` only when the user names an edition.
 
 ## Answer format
 
-First give `list.sheet` and `list.rows`. If `pno` is not null, give `pno.edition` and `pno.source.tag`, the QW/QB-422 edition used for P-No. lookup. If `list.problems` is not empty, show a table with Row, WPS No., and Reason, and say that the API did not use those rows.
+First give `list.sheet` and `list.rows`. If `pno` is not null, give `pno.edition` and `pno.source.tag`, the QW/QB-422 edition used for P-No. lookup. If `list.problems` is not empty, show a table with Row, WPS No., and Reason. Say that the API did not use those rows, except rows whose reason says the row is still used ("행은 그대로 쓰고"). Those rows only lost their Group No. check.
 
 Then give one section per joint. Head it with the joint number, `p_nos`, and `status`. Under the heading, show `members`.
 
-| Material | Thickness (mm) | P-No. | Source |
-|---|---|---|---|
-| `material` | `thickness_mm` | `p_no` | `input`, or `pno-api` with `pno_status` |
+| Material | Thickness (mm) | P-No. | Source | Group No. | Group source |
+|---|---|---|---|---|---|
+| `material` | `thickness_mm` | `p_no` | `input`, or `pno-api` with `pno_status` | `group_no`, or "unknown" when null | `group_source` |
 
-A P-No. from `pno-api` came from the material name, not from the user. Say so once when any member has it.
+A P-No. or Group No. from `pno-api` came from the material name, not from the user. Say so once when any member has it.
 
 For `MATCH`, show one row per candidate.
 
-| WPS No. | Rev. | PQR | Process | PWHT | PWHT range (°C) | Thickness range (mm) | Remark |
-|---|---|---|---|---|---|---|---|
-| `wps_no` | `rev` | `pqr` | `process` | `pwht` as Y or N | `pwht_range` | `thk_min` to `thk_max` | `remark` |
+| WPS No. | Rev. | PQR | Process | PWHT | PWHT range (°C) | Thickness range (mm) | Group check | Remark |
+|---|---|---|---|---|---|---|---|---|
+| `wps_no` | `rev` | `pqr` | `process` | `pwht` as Y or N | `pwht_range` | `thk_min` to `thk_max` | `group_check.result` | `remark` |
 
 - Show every candidate. Candidates differ in process, PWHT, or thickness range. Do not pick one. If the user states the process or whether PWHT is done, point out the candidates that fit it, and still show them all.
 - For each candidate with `review: true`, quote `remark` exactly as the API returns it. Then judge it against this joint's two material names, under the label "Claude's reading (a person must confirm)". For example, the remark is "Not for TP347" and both members are A312-TP304, so the restriction does not seem to apply. Name the material and the words of the remark that your reading rests on. If the remark is unclear, say so.
 - Never drop a candidate because of your reading of a remark.
+- `group_check` compares each member's Group No. with the groups the WPS states in its MATERIAL column (`wps_groups`, one list per side in `sheet` P-No. order, null when that side states no `Gr.`). `OK` means the groups fit. `MISMATCH` means both member groups and both sides are known and they do not fit. `UNKNOWN` means a member group or a side's `Gr.` is missing. Below the table, give `group_check.message` for every `MISMATCH` and `UNKNOWN` candidate.
+- A Group No. change is a supplementary essential variable (ASME BPVC Section IX QW-403.5, 2025 edition). It binds only when the referencing code requires impact (toughness) testing. When any candidate is `MISMATCH`, say that this matters only if impact testing is required for the joint, and that a person decides. If the user says impact testing is required, point out the `MISMATCH` candidates. Say that the list does not state this Group No. combination for them and that a person checks the WPS and PQR. A PQR that qualified two Group Nos. of one P-No. in one coupon also covers each Group No. welded to itself, so a `MISMATCH` can still be usable. Show them all.
+- Never drop a candidate because of `group_check`. The API keeps every `MISMATCH` candidate and the joint status stays `MATCH`.
 - Each candidate and each `ranges` entry also has `sheet`. It holds the seven values of the WPS list's 변환 block (columns A to G): `wps_no`, `pwht`, `thickness_s`, `thickness_l`, `p_no_1`, `p_no_2`, and `code`. `p_no_1` and `p_no_2` are strings in the order the WPS No. code gives them, so they can differ from the sorted `p_nos`. Use `sheet` when the user wants the values as the list sheet shows them.
 
 | `status` | Meaning | What to show |
