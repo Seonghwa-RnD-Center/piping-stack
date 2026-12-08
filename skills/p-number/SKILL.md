@@ -57,4 +57,4 @@ If the user wants to call the API from their own code, start from the examples i
 
 ## Raw BOM text
 
-The company BOM conversion API (`/convert`) turns a raw BOM string into its MATERIAL field. This skill does not call the BOM conversion API. When the user gives converted MATERIAL values, look them up in the P-No API only.
+This skill does not convert raw BOM descriptions. When the user gives raw descriptions, convert them with the `bom-convert` skill first, then look up each row's MATERIAL value in the P-No API.

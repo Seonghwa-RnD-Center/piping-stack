@@ -8,7 +8,7 @@
     {
       "name": "piping-stack",
       "source": "./",
-      "description": "ASME welding calculations as Claude skills: P-Number lookup from Section IX Table QW/QB-422 and more."
+      "description": "ASME welding and piping BOM skills for Claude: P-Number lookup from Section IX Table QW/QB-422 and BOM description conversion."
     }
   ]
 }
