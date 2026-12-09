@@ -4,11 +4,11 @@ piping-stack is a Claude Code plugin with skills for ASME welding and piping BOM
 
 ## Skills
 
-| Skill | What it does | Needs |
-|---|---|---|
-| `p-number` | Looks up the P-No. and Group No. of base metals in ASME BPVC Section IX Table QW/QB-422, for editions 2010 to 2025. Takes BOM MATERIAL strings such as `A234-WPB` or `SA182-F11 CL.2`. | The company P-No API |
-| `bom-convert` | Converts customer BOM descriptions into the 9 fields ITEM, MATERIAL, SIZE1, SIZE2, THK1, THK2, CLASS, TYPE, and REMARK. Takes a BOM file or a list of descriptions. | The company BOM conversion API |
-| `wps-select` | Picks the WPS No. for each weld joint from a project's WPS list (xlsx). Takes the two base metals of each joint with P-No., thickness, and material, and returns every WPS whose P-No. pair and thickness range fit. | The company WPS API |
+| Skill         | What it does                                                                                                                                                                                                         | Needs                          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `p-number`    | Looks up the P-No. and Group No. of base metals in ASME BPVC Section IX Table QW/QB-422, for editions 2010 to 2025. Takes BOM MATERIAL strings such as `A234-WPB` or `SA182-F11 CL.2`.                               | The inhouse P-No API           |
+| `bom-convert` | Converts customer BOM descriptions into the 9 fields ITEM, MATERIAL, SIZE1, SIZE2, THK1, THK2, CLASS, TYPE, and REMARK. Takes a BOM file or a list of descriptions.                                                  | The inhouse BOM conversion API |
+| `wps-select`  | Picks the WPS No. for each weld joint from a project's WPS list (xlsx). Takes the two base metals of each joint with P-No., thickness, and material, and returns every WPS whose P-No. pair and thickness range fit. | The inhouse WPS API            |
 
 To call the P-No API from your own code, see the client examples in Python, C#, Excel VBA, TypeScript, JavaScript, and PowerShell in [`skills/p-number/examples/`](skills/p-number/examples/README.md).
 
