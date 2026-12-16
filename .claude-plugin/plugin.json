@@ -1,7 +1,7 @@
 {
   "name": "piping-stack",
-  "version": "0.4.0",
-  "description": "ASME welding and piping BOM skills for Claude: P-Number lookup from Section IX Table QW/QB-422, BOM description conversion, WPS selection from a project WPS list, and NDE and PWHT requirements for weld joints under B31.1 and Section I.",
+  "version": "0.5.0",
+  "description": "ASME welding and piping BOM skills for Claude: P-Number lookup from Section IX Table QW/QB-422, BOM description conversion, WPS selection from a project WPS list, NDE and PWHT requirements for weld joints under B31.1 and Section I, and the SPOOL weld joint list of a FAB ISO drawing.",
   "author": {
     "name": "Seonghwa-RnD-Center"
   },
@@ -18,6 +18,9 @@
     "nde",
     "pwht",
     "b31.1",
-    "bpvc-i"
+    "bpvc-i",
+    "weld-joint",
+    "joint-list",
+    "spool"
   ]
 }
